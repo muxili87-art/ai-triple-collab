@@ -27,29 +27,29 @@
 
 > 本配置包不包含任何 API Key、账号密码、cookie 或私有凭据。请不要把密钥写进 `.ai/`、`CLAUDE.md`、`AGENTS.md` 或任何准备分享给别人的文件。
 
+## 前提：全局配置
+
+本配置包假设你已完成全局配置（只需做一次，所有项目共享）：
+
+- `~/.claude/CLAUDE.md`：三方协作规则（角色分工、流程、模型路由、成本控制）
+- `~/.claude/settings.json`：常用操作免确认的权限规则
+
+如果还没配置，请先把全局文件就位，再使用本模板。
+
 ## 5 分钟快速开始
 
 ### 1. 复制模板到你的新项目
 
-先在终端进入本配置包目录：
-
 ```bash
 cd 新项目省Token配置包
-```
-
-把 `项目模板` 复制到你的新项目目录：
-
-```bash
-cp -R ./项目模板/. /你的/新项目路径/
-```
-
-示例：
-
-```bash
 cp -R ./项目模板/. ~/Documents/my-new-project/
 ```
 
-### 2. 初始化 Git
+### 2. 填写项目信息
+
+打开新项目的 `CLAUDE.md`，填写项目名、技术栈、部署方式。如有项目专属规则也写在里面。
+
+### 3. 初始化 Git
 
 ```bash
 cd /你的/新项目路径
@@ -58,7 +58,7 @@ git add .
 git commit -m "初始化项目结构"
 ```
 
-### 3. 打开 Claude Code
+### 4. 打开 Claude Code
 
 在新项目目录启动 Claude Code，然后提出第一个测试需求：
 
@@ -66,7 +66,7 @@ git commit -m "初始化项目结构"
 读 .ai/index.md，帮我把当前任务写入 .ai/task.md：做一个 hello 页面。
 ```
 
-### 4. 检查是否安装成功
+### 5. 检查是否安装成功
 
 安装成功的标志：
 
@@ -81,7 +81,7 @@ git commit -m "初始化项目结构"
 
 ```text
 项目模板/
-├── CLAUDE.md                  ← Claude Code 指令（三方协作 + 省 token 规则）
+├── CLAUDE.md                  ← 项目专属规则（通用规则已在全局 ~/.claude/CLAUDE.md）
 ├── AGENTS.md                  ← Codex 指令
 ├── .gitignore                 ← 排除无关文件和敏感文件
 └── .ai/
@@ -92,6 +92,7 @@ git commit -m "初始化项目结构"
     ├── issues.md              ← 问题记录
     ├── codex-review.md        ← Codex 审议通道
     ├── review-result.md       ← 审查结果
+    ├── knowledge-delta.md      ← Codex-only 知识沉淀缓冲区
     ├── deepseek-output.md     ← DeepSeek 执行说明
     ├── context.md             ← 项目术语表（三方共享，减少沟通歧义）
     ├── 操作手册.md            ← 速查手册
